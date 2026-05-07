@@ -186,3 +186,8 @@ _It may take some time for the DNS to propagate your records. We hereby make sur
 4. Either download the desktop or mobile app or navigate to `https://app.<domain>`. Enjoy Element!
 
 5. To add your friends, instead of manually creating users through the CLI, go to the admin panel at `https://admin.<domain>/registration-tokens/` and generate a registration token so your friends can sign up themselves.
+
+## Maintenance
+Updating your Element Server Suite (ESS) Community on Hetzner Cloud is easy. Just follow these two steps:
+1. Follow the [hetzner-k3s documentation](https://vitobotta.github.io/hetzner-k3s/Maintenance/) to update to a new version of k3s.
+2. Re-[install](#5-set-up-element-server-suite-ess) ESS using *Helm*.
