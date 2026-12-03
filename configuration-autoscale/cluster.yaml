@@ -1,9 +1,12 @@
-hetzner_token: <your token>
 cluster_name: ess-community-autoscale
 kubeconfig_path: "./kubeconfig"
-k3s_version: v1.32.0+k3s1
+k3s_version: v1.36.7+k3s1
+config_format_version: 1
 
 networking:
+  tailscale:
+    enabled: true
+    hostname_suffix: "<tailnet>" # your tailnet name, e.g. tail1234.ts.net; the auth key is read from the TAILSCALE_AUTH_KEY environment variable
   ssh:
     port: 22
     use_agent: false # set to true if your key has a passphrase
@@ -11,9 +14,9 @@ networking:
     private_key_path: "~/.ssh/id_ed25519" # change if your ssh key is not at the default location
   allowed_networks:
     ssh:
-      - 0.0.0.0/0 # specify if you have a static IP you will manage this cluster from
+      - 10.0.0.0/8 # blocks public SSH; you connect through Tailscale
     api:
-      - 0.0.0.0/0 # specify if you have a static IP you will manage this cluster from
+      - 10.0.0.0/8 # blocks the public Kubernetes API; you connect through Tailscale
     custom_firewall_rules:
       - description: "HTTP"
         direction: in
@@ -83,6 +86,7 @@ addons:
     enabled: true
   cluster_autoscaler:
     enabled: true
+    container_image_tag: "v1.36.2" # must match the Kubernetes minor version in k3s_version
     scan_interval: "10s"
     scale_down_delay_after_add: "10m"
     scale_down_delay_after_delete: "30s"
